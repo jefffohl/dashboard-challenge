@@ -1,20 +1,54 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useBillStore } from '../store/billStore';
-import { Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import type { BillListItem } from '../types/bill';
-import { Grid, List, ChevronDown, Search, X } from 'lucide-react';
+import {
+  Grid,
+  List,
+  ChevronDown,
+  Search,
+  X,
+  CheckCircle,
+  ArrowRight,
+} from 'lucide-react';
 
-function BillCard({ bill }: { bill: BillListItem }) {
+function BillCard({
+  bill,
+  isSelected,
+  onToggle,
+}: {
+  bill: BillListItem;
+  isSelected: boolean;
+  onToggle: () => void;
+}) {
   return (
-    <Link
-      to={`/bills/${bill.id}`}
-      className="block bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700 p-6"
+    <div
+      className={`block bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-all border-2 p-6 cursor-pointer ${
+        isSelected
+          ? 'border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20 border-l-8 border-l-blue-600 dark:border-l-blue-400'
+          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+      }`}
+      onClick={(e) => {
+        e.preventDefault();
+        onToggle();
+      }}
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-            {bill.billType} {bill.billNumber}
-          </h3>
+          <div className="flex items-start gap-2 mb-2">
+            <div
+              className={`mt-1 ${
+                isSelected
+                  ? 'text-blue-600 dark:text-blue-400'
+                  : 'text-gray-400 dark:text-gray-500'
+              }`}
+            >
+              <CheckCircle className="w-5 h-5" />
+            </div>
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+              {bill.billType} {bill.billNumber}
+            </h3>
+          </div>
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
             {bill.titles.official}
           </p>
@@ -28,6 +62,14 @@ function BillCard({ bill }: { bill: BillListItem }) {
               </span>
             ))}
           </div>
+          <Link
+            to={`/bills/${bill.id}`}
+            onClick={(e) => e.stopPropagation()}
+            className="mt-3 inline-flex items-center gap-1 px-3 py-1.5 border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-400 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 rounded-md text-xs font-medium transition-colors"
+          >
+            View Details
+            <ArrowRight className="w-3 h-3" />
+          </Link>
         </div>
         <div className="ml-4 text-right">
           <div className="text-sm text-gray-500 dark:text-gray-400">
@@ -38,19 +80,43 @@ function BillCard({ bill }: { bill: BillListItem }) {
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
 
-function BillListItem({ bill }: { bill: BillListItem }) {
+function BillListItem({
+  bill,
+  isSelected,
+  onToggle,
+}: {
+  bill: BillListItem;
+  isSelected: boolean;
+  onToggle: () => void;
+}) {
   return (
-    <Link
-      to={`/bills/${bill.id}`}
-      className="block bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors px-6 py-4"
+    <div
+      onClick={(e) => {
+        e.preventDefault();
+        onToggle();
+      }}
+      className={`block bg-white dark:bg-gray-800 border-b-2 last:border-b-0 transition-colors px-6 py-4 cursor-pointer ${
+        isSelected
+          ? 'border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20 border-l-8 border-l-blue-600 dark:border-l-blue-400'
+          : 'border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
+      }`}
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-1">
+            <div
+              className={`${
+                isSelected
+                  ? 'text-blue-600 dark:text-blue-400'
+                  : 'text-gray-400 dark:text-gray-500'
+              }`}
+            >
+              <CheckCircle className="w-5 h-5" />
+            </div>
             <h3 className="text-base font-semibold text-gray-900 dark:text-white">
               {bill.billType} {bill.billNumber}
             </h3>
@@ -76,7 +142,7 @@ function BillListItem({ bill }: { bill: BillListItem }) {
             )}
           </div>
         </div>
-        <div className="ml-4 text-right">
+        <div className="ml-4 text-right flex flex-col items-end gap-2">
           <div
             className={`text-xs px-2 py-1 rounded ${
               bill.status === 'Reported'
@@ -88,13 +154,22 @@ function BillListItem({ bill }: { bill: BillListItem }) {
           >
             {bill.status}
           </div>
+          <Link
+            to={`/bills/${bill.id}`}
+            onClick={(e) => e.stopPropagation()}
+            className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 hover:border-blue-500 dark:hover:border-blue-400 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 rounded-md text-xs font-medium flex items-center gap-1 transition-colors"
+          >
+            View Details
+            <ArrowRight className="w-3 h-3" />
+          </Link>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
 
 export default function ListView() {
+  const navigate = useNavigate();
   const { bills, loading, error, loadBills } = useBillStore();
   const [viewMode, setViewMode] = useState<'card' | 'list'>('card');
   const [searchQuery, setSearchQuery] = useState('');
@@ -103,6 +178,7 @@ export default function ListView() {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'date' | 'number' | 'title'>('date');
   const [showFilters, setShowFilters] = useState(false);
+  const [selectedBills, setSelectedBills] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     loadBills();
@@ -186,6 +262,27 @@ export default function ListView() {
       </div>
     );
   }
+
+  const handleToggleSelection = (billId: string) => {
+    setSelectedBills((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(billId)) {
+        newSet.delete(billId);
+      } else if (newSet.size < 2) {
+        newSet.add(billId);
+      }
+      return newSet;
+    });
+  };
+
+  const handleCompare = () => {
+    const selected = Array.from(selectedBills);
+    if (selected.length === 2) {
+      // Navigate to a comparison route for comparing different bills
+      // For now, we'll need to determine what comparison makes sense
+      navigate(`/compare/${selected[0]}/with/${selected[1]}`);
+    }
+  };
 
   return (
     <div>
@@ -338,21 +435,46 @@ export default function ListView() {
         </div>
       </div>
 
+      {/* Compare Button */}
+      {selectedBills.size === 2 && (
+        <div className="fixed bottom-8 right-8 z-50">
+          <button
+            onClick={handleCompare}
+            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-lg font-medium shadow-lg transition-all flex items-center gap-2"
+          >
+            <CheckCircle className="w-5 h-5" />
+            Compare Selected Bills ({selectedBills.size}/2)
+          </button>
+        </div>
+      )}
+
       {/* Results */}
       {filteredBills.length === 0 ? (
         <div className="text-center py-12">
-          <p className="text-gray-500">No bills match your filters.</p>
+          <p className="text-gray-500 dark:text-gray-400">
+            No bills match your filters.
+          </p>
         </div>
       ) : viewMode === 'card' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredBills.map((bill) => (
-            <BillCard key={bill.id} bill={bill} />
+            <BillCard
+              key={bill.id}
+              bill={bill}
+              isSelected={selectedBills.has(bill.id)}
+              onToggle={() => handleToggleSelection(bill.id)}
+            />
           ))}
         </div>
       ) : (
         <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           {filteredBills.map((bill) => (
-            <BillListItem key={bill.id} bill={bill} />
+            <BillListItem
+              key={bill.id}
+              bill={bill}
+              isSelected={selectedBills.has(bill.id)}
+              onToggle={() => handleToggleSelection(bill.id)}
+            />
           ))}
         </div>
       )}

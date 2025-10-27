@@ -14,7 +14,27 @@ export default function ChatView() {
       id: '1',
       role: 'assistant',
       content:
-        "Hello! I'm your AI assistant for exploring congressional bills. How can I help you today?",
+        'Good morning Rachel. How can I help you today? Would you like to pick up where we left off yesterday? I also noticed that a new bill regarding AI regulation has been introduced. Would you like me to summarize it for you?',
+      timestamp: new Date(),
+    },
+    {
+      id: '2',
+      role: 'user',
+      content:
+        'Hi Billy. Yes, please do summarize that new bill for me, thanks! ',
+      timestamp: new Date(),
+    },
+    {
+      id: '3',
+      role: 'assistant',
+      content:
+        'Sure, I will summarize the new bill regarding AI regulation for you. It is a new bill regarding AI regulation. It is a new bill regarding AI regulation. It is a new bill regarding AI regulation. It is a new bill regarding AI regulation. It is a new bill regarding AI regulation. It is a new bill regarding AI regulation.',
+      timestamp: new Date(),
+    },
+    {
+      id: '4',
+      role: 'user',
+      content: 'That is great, thanks Billy!',
       timestamp: new Date(),
     },
   ]);
@@ -77,7 +97,7 @@ export default function ChatView() {
                   : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-gray-700'
               }`}
             >
-              <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+              <p className="text-md whitespace-pre-wrap">{message.content}</p>
               <p
                 className={`text-xs mt-2 ${
                   message.role === 'user'
