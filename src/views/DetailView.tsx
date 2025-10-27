@@ -63,11 +63,11 @@ function ActionList({ actions }: { actions: Action[] }) {
 
 function SectionRenderer({ section }: { section: SectionNode }) {
   const levelStyles = {
-    title: 'text-2xl font-bold text-gray-900 mt-8 mb-4',
-    subtitle: 'text-xl font-semibold text-gray-900 mt-6 mb-3',
-    section: 'text-lg font-semibold text-gray-900 mt-4 mb-2',
-    subsection: 'text-base font-medium text-gray-900 mt-3 mb-2',
-    paragraph: 'text-sm font-medium text-gray-800 mt-2 mb-1',
+    title: 'text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4',
+    subtitle: 'text-xl font-semibold text-gray-900 dark:text-white mt-6 mb-3',
+    section: 'text-lg font-semibold text-gray-900 dark:text-white mt-4 mb-2',
+    subsection: 'text-base font-medium text-gray-900 dark:text-white mt-3 mb-2',
+    paragraph: 'text-sm font-medium text-gray-800 dark:text-gray-200 mt-2 mb-1',
   };
 
   const indentStyles = {
@@ -93,7 +93,7 @@ function SectionRenderer({ section }: { section: SectionNode }) {
         </div>
       )}
       {section.content && (
-        <p className="text-sm text-gray-700 mb-3 leading-relaxed">
+        <p className="text-sm text-gray-700 dark:text-gray-300 mb-3 leading-relaxed">
           {section.content}
         </p>
       )}
@@ -164,7 +164,11 @@ export default function DetailView() {
   }, [selectedVersionId, repository]);
 
   if (!selectedBill) {
-    return <div className="text-gray-500">Loading bill details...</div>;
+    return (
+      <div className="text-gray-500 dark:text-gray-400">
+        Loading bill details...
+      </div>
+    );
   }
 
   const bill = selectedBill as Bill;
@@ -174,42 +178,56 @@ export default function DetailView() {
       <div className="mb-6">
         <Link
           to="/"
-          className="text-blue-600 hover:text-blue-800 text-sm mb-2 inline-block"
+          className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm mb-2 inline-block"
         >
           ← Back to Bills
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
           {bill.titles.short}
         </h1>
-        <p className="text-lg text-gray-600 mt-2">{bill.titles.official}</p>
+        <p className="text-lg text-gray-600 dark:text-gray-400 mt-2">
+          {bill.titles.official}
+        </p>
       </div>
 
-      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6 mb-6">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <dt className="text-sm font-medium text-gray-500">Sponsor</dt>
-            <dd className="text-sm text-gray-900 mt-1">{bill.sponsor.name}</dd>
+            <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              Sponsor
+            </dt>
+            <dd className="text-sm text-gray-900 dark:text-white mt-1">
+              {bill.sponsor.name}
+            </dd>
           </div>
           <div>
-            <dt className="text-sm font-medium text-gray-500">Introduced</dt>
-            <dd className="text-sm text-gray-900 mt-1">
+            <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              Introduced
+            </dt>
+            <dd className="text-sm text-gray-900 dark:text-white mt-1">
               {bill.introducedDate}
             </dd>
           </div>
           <div>
-            <dt className="text-sm font-medium text-gray-500">Status</dt>
-            <dd className="text-sm text-gray-900 mt-1">{bill.status}</dd>
+            <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              Status
+            </dt>
+            <dd className="text-sm text-gray-900 dark:text-white mt-1">
+              {bill.status}
+            </dd>
           </div>
           <div>
-            <dt className="text-sm font-medium text-gray-500">Committees</dt>
-            <dd className="text-sm text-gray-900 mt-1">
+            <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              Committees
+            </dt>
+            <dd className="text-sm text-gray-900 dark:text-white mt-1">
               {bill.committees?.map((c) => c.name).join(', ')}
             </dd>
           </div>
         </div>
       </div>
 
-      <div className="border-b border-gray-200 mb-6">
+      <div className="border-b border-gray-200 dark:border-gray-700 mb-6">
         <nav className="flex space-x-8">
           {(['overview', 'actions', 'versions'] as const).map((tab) => (
             <button
@@ -217,8 +235,8 @@ export default function DetailView() {
               onClick={() => setActiveTab(tab)}
               className={`py-2 px-1 border-b-2 font-medium text-sm ${
                 activeTab === tab
-                  ? 'border-blue-500 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                  ? 'border-blue-500 text-blue-600 dark:text-blue-400'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600'
               }`}
             >
               {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -230,23 +248,27 @@ export default function DetailView() {
       {activeTab === 'overview' && (
         <div className="space-y-6">
           {bill.summaries && (
-            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
                 Summary
               </h3>
-              <p className="text-gray-600">{bill.summaries[0].text}</p>
+              <p className="text-gray-600 dark:text-gray-400">
+                {bill.summaries[0].text}
+              </p>
             </div>
           )}
 
           {/* Bill Text Section */}
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
             <div className="flex items-center justify-between mb-6">
-              <h3 className="text-lg font-semibold text-gray-900">Full Text</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                Full Text
+              </h3>
               {bill.versions && bill.versions.length > 0 && (
                 <select
                   value={selectedVersionId || ''}
                   onChange={(e) => setSelectedVersionId(e.target.value)}
-                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                 >
                   {bill.versions.map((v) => (
                     <option key={v.id} value={v.id}>
@@ -257,12 +279,12 @@ export default function DetailView() {
               )}
             </div>
             {selectedVersionId && currentVersion && (
-              <div className="text-gray-700">
+              <div className="text-gray-700 dark:text-gray-300">
                 <BillText version={currentVersion} />
               </div>
             )}
             {selectedVersionId && !currentVersion && (
-              <div className="text-center py-8 text-gray-500">
+              <div className="text-center py-8 text-gray-500 dark:text-gray-400">
                 <p>Loading text...</p>
               </div>
             )}
@@ -271,15 +293,19 @@ export default function DetailView() {
       )}
 
       {activeTab === 'actions' && bill.actions && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Actions</h3>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Actions
+          </h3>
           <ActionList actions={bill.actions} />
         </div>
       )}
 
       {activeTab === 'versions' && bill.versions && (
         <div className="space-y-3">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Versions</h3>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+            Versions
+          </h3>
           {bill.versions.map((version) => (
             <VersionSection
               key={version.id}
