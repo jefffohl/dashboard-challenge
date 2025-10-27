@@ -6,16 +6,11 @@
     "billNumber": 2164,
     "chamber": "Senate",
     "titles": {
-      "official": "To direct the Federal Trade Commission to require impact assessments of automated decision systems and augmented critical decision processes, and for other purposes.",
+      "official": "To direct the Federal Trade Commission to require impact assessments of automated decision systems",
       "short": "Algorithmic Accountability Act of 2025"
     },
     "policyArea": "Technology",
-    "subjects": [
-      "Technology",
-      "Privacy",
-      "Artificial Intelligence",
-      "Federal Trade Commission"
-    ],
+    "subjects": ["Technology", "Privacy", "Artificial Intelligence"],
     "sponsor": {
       "name": "Sen. Wyden, Ron",
       "party": "D",
@@ -32,7 +27,7 @@
     "latestAction": {
       "date": "2025-09-15",
       "chamber": "Senate",
-      "text": "Reported by Committee on Commerce, Science, and Transportation"
+      "text": "Reported by Committee"
     },
     "status": "Reported",
     "links": {
@@ -46,15 +41,11 @@
     "billNumber": 3312,
     "chamber": "Senate",
     "titles": {
-      "official": "To provide a framework for artificial intelligence innovation and accountability, and for other purposes.",
-      "short": "Artificial Intelligence Research, Innovation, and Accountability Act of 2023"
+      "official": "To provide a framework for artificial intelligence innovation and accountability",
+      "short": "AI Research, Innovation, and Accountability Act of 2023"
     },
     "policyArea": "Technology",
-    "subjects": [
-      "Technology",
-      "Artificial Intelligence",
-      "Research and Development"
-    ],
+    "subjects": ["Technology", "Artificial Intelligence", "Research"],
     "sponsor": {
       "name": "Sen. Thune, John",
       "party": "R",
@@ -71,11 +62,1711 @@
     "latestAction": {
       "date": "2024-12-18",
       "chamber": "Senate",
-      "text": "Reported by Committee with amendments"
+      "text": "Reported by Committee"
     },
     "status": "Reported",
     "links": {
       "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/3312"
+    }
+  },
+  {
+    "id": "s.1000-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1000,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide data privacy, and for other purposes.",
+      "short": "Data Privacy Act of 118"
+    },
+    "policyArea": "Technology",
+    "subjects": ["Technology", "Technology Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Smith, John",
+      "party": "D",
+      "state": "CA"
+    },
+    "cosponsorsCount": 8,
+    "committees": [
+      {
+        "name": "Committee on Technology",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-03-16",
+    "latestAction": {
+      "date": "2023-03-16",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1000"
+    }
+  },
+  {
+    "id": "hr.1017-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1017,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide prescription drugs, and for other purposes.",
+      "short": "Prescription Drugs Act of 119"
+    },
+    "policyArea": "Healthcare",
+    "subjects": ["Healthcare", "Healthcare Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Johnson, Jane",
+      "party": "R",
+      "state": "NY"
+    },
+    "cosponsorsCount": 9,
+    "committees": [
+      {
+        "name": "Committee on Healthcare",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-05-15",
+    "latestAction": {
+      "date": "2024-05-15",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1017"
+    }
+  },
+  {
+    "id": "hr.1034-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1034,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide teacher support, and for other purposes.",
+      "short": "Teacher Support Act of 118"
+    },
+    "policyArea": "Education",
+    "subjects": ["Education", "Education Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Williams, Robert",
+      "party": "D",
+      "state": "TX"
+    },
+    "cosponsorsCount": 22,
+    "committees": [
+      {
+        "name": "Committee on Education",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-07-25",
+    "latestAction": {
+      "date": "2023-07-25",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1034"
+    }
+  },
+  {
+    "id": "s.1051-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1051,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide climate action, and for other purposes.",
+      "short": "Climate Action Act of 119"
+    },
+    "policyArea": "Environment",
+    "subjects": ["Environment", "Environment Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Brown, Mary",
+      "party": "R",
+      "state": "FL"
+    },
+    "cosponsorsCount": 15,
+    "committees": [
+      {
+        "name": "Committee on Environment",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-07-08",
+    "latestAction": {
+      "date": "2024-07-08",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1051"
+    }
+  },
+  {
+    "id": "hr.1068-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1068,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide consumer protection, and for other purposes.",
+      "short": "Consumer Protection Act of 118"
+    },
+    "policyArea": "Finance",
+    "subjects": ["Finance", "Finance Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Jones, Michael",
+      "party": "D",
+      "state": "IL"
+    },
+    "cosponsorsCount": 9,
+    "committees": [
+      {
+        "name": "Committee on Finance",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-02-03",
+    "latestAction": {
+      "date": "2023-02-03",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1068"
+    }
+  },
+  {
+    "id": "hr.1085-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1085,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide grid modernization, and for other purposes.",
+      "short": "Grid Modernization Act of 119"
+    },
+    "policyArea": "Energy",
+    "subjects": ["Energy", "Energy Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Garcia, Patricia",
+      "party": "R",
+      "state": "PA"
+    },
+    "cosponsorsCount": 13,
+    "committees": [
+      {
+        "name": "Committee on Energy",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-05-22",
+    "latestAction": {
+      "date": "2024-05-22",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1085"
+    }
+  },
+  {
+    "id": "s.1102-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1102,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide infrastructure, and for other purposes.",
+      "short": "Infrastructure Act of 118"
+    },
+    "policyArea": "Transportation",
+    "subjects": [
+      "Transportation",
+      "Transportation Reform",
+      "Federal Legislation"
+    ],
+    "sponsor": {
+      "name": "Sen. Miller, James",
+      "party": "D",
+      "state": "OH"
+    },
+    "cosponsorsCount": 13,
+    "committees": [
+      {
+        "name": "Committee on Transportation",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-03-22",
+    "latestAction": {
+      "date": "2023-03-22",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1102"
+    }
+  },
+  {
+    "id": "hr.1119-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1119,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide veterans affairs, and for other purposes.",
+      "short": "Veterans Affairs Act of 119"
+    },
+    "policyArea": "Defense",
+    "subjects": ["Defense", "Defense Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Davis, Jennifer",
+      "party": "R",
+      "state": "GA"
+    },
+    "cosponsorsCount": 4,
+    "committees": [
+      {
+        "name": "Committee on Defense",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-12-14",
+    "latestAction": {
+      "date": "2024-12-14",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1119"
+    }
+  },
+  {
+    "id": "hr.1136-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1136,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide rural development, and for other purposes.",
+      "short": "Rural Development Act of 118"
+    },
+    "policyArea": "Agriculture",
+    "subjects": ["Agriculture", "Agriculture Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Rodriguez, David",
+      "party": "D",
+      "state": "NC"
+    },
+    "cosponsorsCount": 12,
+    "committees": [
+      {
+        "name": "Committee on Agriculture",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-11-17",
+    "latestAction": {
+      "date": "2023-11-17",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1136"
+    }
+  },
+  {
+    "id": "s.1153-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1153,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide trade reform, and for other purposes.",
+      "short": "Trade Reform Act of 119"
+    },
+    "policyArea": "Commerce",
+    "subjects": ["Commerce", "Commerce Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Martinez, Elizabeth",
+      "party": "R",
+      "state": "MI"
+    },
+    "cosponsorsCount": 5,
+    "committees": [
+      {
+        "name": "Committee on Commerce",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-02-18",
+    "latestAction": {
+      "date": "2024-02-18",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1153"
+    }
+  },
+  {
+    "id": "hr.1170-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1170,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide ai regulation, and for other purposes.",
+      "short": "AI Regulation Act of 118"
+    },
+    "policyArea": "Technology",
+    "subjects": ["Technology", "Technology Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Wilson, William",
+      "party": "D",
+      "state": "NJ"
+    },
+    "cosponsorsCount": 18,
+    "committees": [
+      {
+        "name": "Committee on Technology",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-02-23",
+    "latestAction": {
+      "date": "2023-02-23",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1170"
+    }
+  },
+  {
+    "id": "hr.1187-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1187,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide mental health, and for other purposes.",
+      "short": "Mental Health Act of 119"
+    },
+    "policyArea": "Healthcare",
+    "subjects": ["Healthcare", "Healthcare Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Anderson, Susan",
+      "party": "R",
+      "state": "VA"
+    },
+    "cosponsorsCount": 22,
+    "committees": [
+      {
+        "name": "Committee on Healthcare",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-03-04",
+    "latestAction": {
+      "date": "2024-03-04",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1187"
+    }
+  },
+  {
+    "id": "s.1204-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1204,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide student loans, and for other purposes.",
+      "short": "Student Loans Act of 118"
+    },
+    "policyArea": "Education",
+    "subjects": ["Education", "Education Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Taylor, Richard",
+      "party": "D",
+      "state": "WA"
+    },
+    "cosponsorsCount": 11,
+    "committees": [
+      {
+        "name": "Committee on Education",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-12-18",
+    "latestAction": {
+      "date": "2023-12-18",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1204"
+    }
+  },
+  {
+    "id": "hr.1221-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1221,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide environmental protection, and for other purposes.",
+      "short": "Environmental Protection Act of 119"
+    },
+    "policyArea": "Environment",
+    "subjects": ["Environment", "Environment Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Moore, Nancy",
+      "party": "R",
+      "state": "AZ"
+    },
+    "cosponsorsCount": 24,
+    "committees": [
+      {
+        "name": "Committee on Environment",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-10-09",
+    "latestAction": {
+      "date": "2024-10-09",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1221"
+    }
+  },
+  {
+    "id": "hr.1238-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1238,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide banking reform, and for other purposes.",
+      "short": "Banking Reform Act of 118"
+    },
+    "policyArea": "Finance",
+    "subjects": ["Finance", "Finance Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Jackson, Joseph",
+      "party": "D",
+      "state": "MA"
+    },
+    "cosponsorsCount": 19,
+    "committees": [
+      {
+        "name": "Committee on Finance",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-07-02",
+    "latestAction": {
+      "date": "2023-07-02",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1238"
+    }
+  },
+  {
+    "id": "s.1255-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1255,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide energy infrastructure, and for other purposes.",
+      "short": "Energy Infrastructure Act of 119"
+    },
+    "policyArea": "Energy",
+    "subjects": ["Energy", "Energy Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Smith, John",
+      "party": "R",
+      "state": "TN"
+    },
+    "cosponsorsCount": 23,
+    "committees": [
+      {
+        "name": "Committee on Energy",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-03-06",
+    "latestAction": {
+      "date": "2024-03-06",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1255"
+    }
+  },
+  {
+    "id": "hr.1272-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1272,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide highway funding, and for other purposes.",
+      "short": "Highway Funding Act of 118"
+    },
+    "policyArea": "Transportation",
+    "subjects": [
+      "Transportation",
+      "Transportation Reform",
+      "Federal Legislation"
+    ],
+    "sponsor": {
+      "name": "Rep. Johnson, Jane",
+      "party": "D",
+      "state": "IN"
+    },
+    "cosponsorsCount": 15,
+    "committees": [
+      {
+        "name": "Committee on Transportation",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-10-17",
+    "latestAction": {
+      "date": "2023-10-17",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1272"
+    }
+  },
+  {
+    "id": "hr.1289-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1289,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide national security, and for other purposes.",
+      "short": "National Security Act of 119"
+    },
+    "policyArea": "Defense",
+    "subjects": ["Defense", "Defense Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Williams, Robert",
+      "party": "R",
+      "state": "MO"
+    },
+    "cosponsorsCount": 19,
+    "committees": [
+      {
+        "name": "Committee on Defense",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-09-07",
+    "latestAction": {
+      "date": "2024-09-07",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1289"
+    }
+  },
+  {
+    "id": "s.1306-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1306,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide farm support, and for other purposes.",
+      "short": "Farm Support Act of 118"
+    },
+    "policyArea": "Agriculture",
+    "subjects": ["Agriculture", "Agriculture Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Brown, Mary",
+      "party": "D",
+      "state": "MD"
+    },
+    "cosponsorsCount": 10,
+    "committees": [
+      {
+        "name": "Committee on Agriculture",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-03-25",
+    "latestAction": {
+      "date": "2023-03-25",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1306"
+    }
+  },
+  {
+    "id": "hr.1323-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1323,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide small business, and for other purposes.",
+      "short": "Small Business Act of 119"
+    },
+    "policyArea": "Commerce",
+    "subjects": ["Commerce", "Commerce Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Jones, Michael",
+      "party": "R",
+      "state": "WI"
+    },
+    "cosponsorsCount": 21,
+    "committees": [
+      {
+        "name": "Committee on Commerce",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-11-24",
+    "latestAction": {
+      "date": "2024-11-24",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1323"
+    }
+  },
+  {
+    "id": "hr.1340-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1340,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide data privacy, and for other purposes.",
+      "short": "Data Privacy Act of 118"
+    },
+    "policyArea": "Technology",
+    "subjects": ["Technology", "Technology Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Garcia, Patricia",
+      "party": "D",
+      "state": "CA"
+    },
+    "cosponsorsCount": 15,
+    "committees": [
+      {
+        "name": "Committee on Technology",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-12-14",
+    "latestAction": {
+      "date": "2023-12-14",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1340"
+    }
+  },
+  {
+    "id": "s.1357-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1357,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide healthcare access, and for other purposes.",
+      "short": "Healthcare Access Act of 119"
+    },
+    "policyArea": "Healthcare",
+    "subjects": ["Healthcare", "Healthcare Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Miller, James",
+      "party": "R",
+      "state": "NY"
+    },
+    "cosponsorsCount": 8,
+    "committees": [
+      {
+        "name": "Committee on Healthcare",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-12-07",
+    "latestAction": {
+      "date": "2024-12-07",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1357"
+    }
+  },
+  {
+    "id": "hr.1374-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1374,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide higher education, and for other purposes.",
+      "short": "Higher Education Act of 118"
+    },
+    "policyArea": "Education",
+    "subjects": ["Education", "Education Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Davis, Jennifer",
+      "party": "D",
+      "state": "TX"
+    },
+    "cosponsorsCount": 22,
+    "committees": [
+      {
+        "name": "Committee on Education",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-09-18",
+    "latestAction": {
+      "date": "2023-09-18",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1374"
+    }
+  },
+  {
+    "id": "hr.1391-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1391,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide clean energy, and for other purposes.",
+      "short": "Clean Energy Act of 119"
+    },
+    "policyArea": "Environment",
+    "subjects": ["Environment", "Environment Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Rodriguez, David",
+      "party": "R",
+      "state": "FL"
+    },
+    "cosponsorsCount": 7,
+    "committees": [
+      {
+        "name": "Committee on Environment",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-05-16",
+    "latestAction": {
+      "date": "2024-05-16",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1391"
+    }
+  },
+  {
+    "id": "s.1408-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1408,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide financial regulation, and for other purposes.",
+      "short": "Financial Regulation Act of 118"
+    },
+    "policyArea": "Finance",
+    "subjects": ["Finance", "Finance Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Martinez, Elizabeth",
+      "party": "D",
+      "state": "IL"
+    },
+    "cosponsorsCount": 4,
+    "committees": [
+      {
+        "name": "Committee on Finance",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-01-14",
+    "latestAction": {
+      "date": "2023-01-14",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1408"
+    }
+  },
+  {
+    "id": "hr.1425-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1425,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide renewable energy, and for other purposes.",
+      "short": "Renewable Energy Act of 119"
+    },
+    "policyArea": "Energy",
+    "subjects": ["Energy", "Energy Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Wilson, William",
+      "party": "R",
+      "state": "PA"
+    },
+    "cosponsorsCount": 16,
+    "committees": [
+      {
+        "name": "Committee on Energy",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-08-23",
+    "latestAction": {
+      "date": "2024-08-23",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1425"
+    }
+  },
+  {
+    "id": "hr.1442-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1442,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide aviation safety, and for other purposes.",
+      "short": "Aviation Safety Act of 118"
+    },
+    "policyArea": "Transportation",
+    "subjects": [
+      "Transportation",
+      "Transportation Reform",
+      "Federal Legislation"
+    ],
+    "sponsor": {
+      "name": "Rep. Anderson, Susan",
+      "party": "D",
+      "state": "OH"
+    },
+    "cosponsorsCount": 1,
+    "committees": [
+      {
+        "name": "Committee on Transportation",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-01-22",
+    "latestAction": {
+      "date": "2023-01-22",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1442"
+    }
+  },
+  {
+    "id": "s.1459-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1459,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide military support, and for other purposes.",
+      "short": "Military Support Act of 119"
+    },
+    "policyArea": "Defense",
+    "subjects": ["Defense", "Defense Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Taylor, Richard",
+      "party": "R",
+      "state": "GA"
+    },
+    "cosponsorsCount": 21,
+    "committees": [
+      {
+        "name": "Committee on Defense",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-08-01",
+    "latestAction": {
+      "date": "2024-08-01",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1459"
+    }
+  },
+  {
+    "id": "hr.1476-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1476,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide food safety, and for other purposes.",
+      "short": "Food Safety Act of 118"
+    },
+    "policyArea": "Agriculture",
+    "subjects": ["Agriculture", "Agriculture Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Moore, Nancy",
+      "party": "D",
+      "state": "NC"
+    },
+    "cosponsorsCount": 20,
+    "committees": [
+      {
+        "name": "Committee on Agriculture",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-08-16",
+    "latestAction": {
+      "date": "2023-08-16",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1476"
+    }
+  },
+  {
+    "id": "hr.1493-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1493,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide consumer rights, and for other purposes.",
+      "short": "Consumer Rights Act of 119"
+    },
+    "policyArea": "Commerce",
+    "subjects": ["Commerce", "Commerce Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Jackson, Joseph",
+      "party": "R",
+      "state": "MI"
+    },
+    "cosponsorsCount": 19,
+    "committees": [
+      {
+        "name": "Committee on Commerce",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-10-05",
+    "latestAction": {
+      "date": "2024-10-05",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1493"
+    }
+  },
+  {
+    "id": "s.1510-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1510,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide ai regulation, and for other purposes.",
+      "short": "AI Regulation Act of 118"
+    },
+    "policyArea": "Technology",
+    "subjects": ["Technology", "Technology Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Smith, John",
+      "party": "D",
+      "state": "NJ"
+    },
+    "cosponsorsCount": 9,
+    "committees": [
+      {
+        "name": "Committee on Technology",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-12-22",
+    "latestAction": {
+      "date": "2023-12-22",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1510"
+    }
+  },
+  {
+    "id": "hr.1527-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1527,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide prescription drugs, and for other purposes.",
+      "short": "Prescription Drugs Act of 119"
+    },
+    "policyArea": "Healthcare",
+    "subjects": ["Healthcare", "Healthcare Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Johnson, Jane",
+      "party": "R",
+      "state": "VA"
+    },
+    "cosponsorsCount": 15,
+    "committees": [
+      {
+        "name": "Committee on Healthcare",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-01-11",
+    "latestAction": {
+      "date": "2024-01-11",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1527"
+    }
+  },
+  {
+    "id": "hr.1544-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1544,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide teacher support, and for other purposes.",
+      "short": "Teacher Support Act of 118"
+    },
+    "policyArea": "Education",
+    "subjects": ["Education", "Education Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Williams, Robert",
+      "party": "D",
+      "state": "WA"
+    },
+    "cosponsorsCount": 0,
+    "committees": [
+      {
+        "name": "Committee on Education",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-01-14",
+    "latestAction": {
+      "date": "2023-01-14",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1544"
+    }
+  },
+  {
+    "id": "s.1561-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1561,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide climate action, and for other purposes.",
+      "short": "Climate Action Act of 119"
+    },
+    "policyArea": "Environment",
+    "subjects": ["Environment", "Environment Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Brown, Mary",
+      "party": "R",
+      "state": "AZ"
+    },
+    "cosponsorsCount": 15,
+    "committees": [
+      {
+        "name": "Committee on Environment",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-05-21",
+    "latestAction": {
+      "date": "2024-05-21",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1561"
+    }
+  },
+  {
+    "id": "hr.1578-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1578,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide consumer protection, and for other purposes.",
+      "short": "Consumer Protection Act of 118"
+    },
+    "policyArea": "Finance",
+    "subjects": ["Finance", "Finance Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Jones, Michael",
+      "party": "D",
+      "state": "MA"
+    },
+    "cosponsorsCount": 8,
+    "committees": [
+      {
+        "name": "Committee on Finance",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-12-25",
+    "latestAction": {
+      "date": "2023-12-25",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1578"
+    }
+  },
+  {
+    "id": "hr.1595-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1595,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide grid modernization, and for other purposes.",
+      "short": "Grid Modernization Act of 119"
+    },
+    "policyArea": "Energy",
+    "subjects": ["Energy", "Energy Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Garcia, Patricia",
+      "party": "R",
+      "state": "TN"
+    },
+    "cosponsorsCount": 21,
+    "committees": [
+      {
+        "name": "Committee on Energy",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-05-17",
+    "latestAction": {
+      "date": "2024-05-17",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1595"
+    }
+  },
+  {
+    "id": "s.1612-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1612,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide infrastructure, and for other purposes.",
+      "short": "Infrastructure Act of 118"
+    },
+    "policyArea": "Transportation",
+    "subjects": [
+      "Transportation",
+      "Transportation Reform",
+      "Federal Legislation"
+    ],
+    "sponsor": {
+      "name": "Sen. Miller, James",
+      "party": "D",
+      "state": "IN"
+    },
+    "cosponsorsCount": 6,
+    "committees": [
+      {
+        "name": "Committee on Transportation",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-04-10",
+    "latestAction": {
+      "date": "2023-04-10",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1612"
+    }
+  },
+  {
+    "id": "hr.1629-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1629,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide veterans affairs, and for other purposes.",
+      "short": "Veterans Affairs Act of 119"
+    },
+    "policyArea": "Defense",
+    "subjects": ["Defense", "Defense Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Davis, Jennifer",
+      "party": "R",
+      "state": "MO"
+    },
+    "cosponsorsCount": 18,
+    "committees": [
+      {
+        "name": "Committee on Defense",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-04-13",
+    "latestAction": {
+      "date": "2024-04-13",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1629"
+    }
+  },
+  {
+    "id": "hr.1646-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1646,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide rural development, and for other purposes.",
+      "short": "Rural Development Act of 118"
+    },
+    "policyArea": "Agriculture",
+    "subjects": ["Agriculture", "Agriculture Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Rodriguez, David",
+      "party": "D",
+      "state": "MD"
+    },
+    "cosponsorsCount": 10,
+    "committees": [
+      {
+        "name": "Committee on Agriculture",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-01-22",
+    "latestAction": {
+      "date": "2023-01-22",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1646"
+    }
+  },
+  {
+    "id": "s.1663-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1663,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide trade reform, and for other purposes.",
+      "short": "Trade Reform Act of 119"
+    },
+    "policyArea": "Commerce",
+    "subjects": ["Commerce", "Commerce Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Martinez, Elizabeth",
+      "party": "R",
+      "state": "WI"
+    },
+    "cosponsorsCount": 3,
+    "committees": [
+      {
+        "name": "Committee on Commerce",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-07-21",
+    "latestAction": {
+      "date": "2024-07-21",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1663"
+    }
+  },
+  {
+    "id": "hr.1680-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1680,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide data privacy, and for other purposes.",
+      "short": "Data Privacy Act of 118"
+    },
+    "policyArea": "Technology",
+    "subjects": ["Technology", "Technology Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Wilson, William",
+      "party": "D",
+      "state": "CA"
+    },
+    "cosponsorsCount": 0,
+    "committees": [
+      {
+        "name": "Committee on Technology",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-07-09",
+    "latestAction": {
+      "date": "2023-07-09",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1680"
+    }
+  },
+  {
+    "id": "hr.1697-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1697,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide mental health, and for other purposes.",
+      "short": "Mental Health Act of 119"
+    },
+    "policyArea": "Healthcare",
+    "subjects": ["Healthcare", "Healthcare Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Anderson, Susan",
+      "party": "R",
+      "state": "NY"
+    },
+    "cosponsorsCount": 6,
+    "committees": [
+      {
+        "name": "Committee on Healthcare",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-05-19",
+    "latestAction": {
+      "date": "2024-05-19",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1697"
+    }
+  },
+  {
+    "id": "s.1714-118",
+    "congress": 118,
+    "billType": "S",
+    "billNumber": 1714,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide student loans, and for other purposes.",
+      "short": "Student Loans Act of 118"
+    },
+    "policyArea": "Education",
+    "subjects": ["Education", "Education Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Taylor, Richard",
+      "party": "D",
+      "state": "TX"
+    },
+    "cosponsorsCount": 6,
+    "committees": [
+      {
+        "name": "Committee on Education",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2023-09-10",
+    "latestAction": {
+      "date": "2023-09-10",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/1714"
+    }
+  },
+  {
+    "id": "hr.1731-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1731,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide environmental protection, and for other purposes.",
+      "short": "Environmental Protection Act of 119"
+    },
+    "policyArea": "Environment",
+    "subjects": ["Environment", "Environment Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Moore, Nancy",
+      "party": "R",
+      "state": "FL"
+    },
+    "cosponsorsCount": 14,
+    "committees": [
+      {
+        "name": "Committee on Environment",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-10-08",
+    "latestAction": {
+      "date": "2024-10-08",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1731"
+    }
+  },
+  {
+    "id": "hr.1748-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1748,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide banking reform, and for other purposes.",
+      "short": "Banking Reform Act of 118"
+    },
+    "policyArea": "Finance",
+    "subjects": ["Finance", "Finance Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Jackson, Joseph",
+      "party": "D",
+      "state": "IL"
+    },
+    "cosponsorsCount": 7,
+    "committees": [
+      {
+        "name": "Committee on Finance",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-04-09",
+    "latestAction": {
+      "date": "2023-04-09",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Introduced",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1748"
+    }
+  },
+  {
+    "id": "s.1765-119",
+    "congress": 119,
+    "billType": "S",
+    "billNumber": 1765,
+    "chamber": "Senate",
+    "titles": {
+      "official": "To provide energy infrastructure, and for other purposes.",
+      "short": "Energy Infrastructure Act of 119"
+    },
+    "policyArea": "Energy",
+    "subjects": ["Energy", "Energy Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Sen. Smith, John",
+      "party": "R",
+      "state": "PA"
+    },
+    "cosponsorsCount": 18,
+    "committees": [
+      {
+        "name": "Committee on Energy",
+        "code": "S"
+      }
+    ],
+    "introducedDate": "2024-04-18",
+    "latestAction": {
+      "date": "2024-04-18",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/1765"
+    }
+  },
+  {
+    "id": "hr.1782-118",
+    "congress": 118,
+    "billType": "HR",
+    "billNumber": 1782,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide highway funding, and for other purposes.",
+      "short": "Highway Funding Act of 118"
+    },
+    "policyArea": "Transportation",
+    "subjects": [
+      "Transportation",
+      "Transportation Reform",
+      "Federal Legislation"
+    ],
+    "sponsor": {
+      "name": "Rep. Johnson, Jane",
+      "party": "D",
+      "state": "OH"
+    },
+    "cosponsorsCount": 20,
+    "committees": [
+      {
+        "name": "Committee on Transportation",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2023-02-26",
+    "latestAction": {
+      "date": "2023-02-26",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/118th-congress/house-bill/1782"
+    }
+  },
+  {
+    "id": "hr.1799-119",
+    "congress": 119,
+    "billType": "HR",
+    "billNumber": 1799,
+    "chamber": "House",
+    "titles": {
+      "official": "To provide national security, and for other purposes.",
+      "short": "National Security Act of 119"
+    },
+    "policyArea": "Defense",
+    "subjects": ["Defense", "Defense Reform", "Federal Legislation"],
+    "sponsor": {
+      "name": "Rep. Williams, Robert",
+      "party": "R",
+      "state": "GA"
+    },
+    "cosponsorsCount": 1,
+    "committees": [
+      {
+        "name": "Committee on Defense",
+        "code": "H"
+      }
+    ],
+    "introducedDate": "2024-10-27",
+    "latestAction": {
+      "date": "2024-10-27",
+      "chamber": "House",
+      "text": "Introduced in House"
+    },
+    "status": "Reported",
+    "links": {
+      "congressGov": "https://www.congress.gov/bill/119th-congress/house-bill/1799"
     }
   }
 ]

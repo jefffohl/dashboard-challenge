@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useBillStore } from '../store/billStore';
-import type { Bill } from '../types/bill';
+import type { Bill, SectionNode } from '../types/bill';
+import type { BillVersion } from '../types/bill';
 import type { Action } from '../types/core';
 
 function VersionSection({
@@ -51,18 +52,107 @@ function ActionList({ actions }: { actions: Action[] }) {
   );
 }
 
+function SectionRenderer({ section }: { section: SectionNode }) {
+  const levelStyles = {
+    title: 'text-2xl font-bold text-gray-900 mt-8 mb-4',
+    subtitle: 'text-xl font-semibold text-gray-900 mt-6 mb-3',
+    section: 'text-lg font-semibold text-gray-900 mt-4 mb-2',
+    subsection: 'text-base font-medium text-gray-900 mt-3 mb-2',
+    paragraph: 'text-sm font-medium text-gray-800 mt-2 mb-1',
+  };
+
+  const indentStyles = {
+    paragraph: 'ml-4',
+    subsection: 'ml-2',
+    section: '',
+  };
+
+  return (
+    <div
+      className={`${
+        section.level === 'paragraph'
+          ? indentStyles.paragraph
+          : section.level === 'subsection'
+          ? indentStyles.subsection
+          : ''
+      }`}
+    >
+      {(section.number || section.heading) && (
+        <div className={levelStyles[section.level]}>
+          {section.number && <span className="mr-2">{section.number}</span>}
+          {section.heading}
+        </div>
+      )}
+      {section.content && (
+        <p className="text-sm text-gray-700 mb-3 leading-relaxed">
+          {section.content}
+        </p>
+      )}
+      {section.children && section.children.length > 0 && (
+        <div className="ml-4">
+          {section.children.map((child) => (
+            <SectionRenderer key={child.id} section={child} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function BillText({ version }: { version: BillVersion | null }) {
+  if (!version || !version.text) {
+    return (
+      <div className="text-gray-500">No text available for this version.</div>
+    );
+  }
+
+  return (
+    <div className="prose max-w-none">
+      {version.text.sections.map((section) => (
+        <SectionRenderer key={section.id} section={section} />
+      ))}
+    </div>
+  );
+}
+
 export default function DetailView() {
   const { billId } = useParams<{ billId: string }>();
-  const { selectedBill, loadBill } = useBillStore();
+  const { selectedBill, loadBill, repository } = useBillStore();
   const [activeTab, setActiveTab] = useState<
     'overview' | 'actions' | 'versions'
   >('overview');
+  const [selectedVersionId, setSelectedVersionId] = useState<string | null>(
+    null
+  );
+  const [currentVersion, setCurrentVersion] = useState<BillVersion | null>(
+    null
+  );
 
   useEffect(() => {
     if (billId) {
       loadBill(billId);
     }
   }, [billId, loadBill]);
+
+  // Auto-load the most recent version when bill loads
+  useEffect(() => {
+    if (
+      selectedBill &&
+      selectedBill.versions &&
+      selectedBill.versions.length > 0 &&
+      !selectedVersionId
+    ) {
+      const latestVersion =
+        selectedBill.versions[selectedBill.versions.length - 1];
+      setSelectedVersionId(latestVersion.id);
+    }
+  }, [selectedBill, selectedVersionId]);
+
+  useEffect(() => {
+    if (selectedVersionId && repository) {
+      repository.getBillVersion(selectedVersionId).then(setCurrentVersion);
+    }
+  }, [selectedVersionId, repository]);
 
   if (!selectedBill) {
     return <div className="text-gray-500">Loading bill details...</div>;
@@ -128,10 +218,46 @@ export default function DetailView() {
         </nav>
       </div>
 
-      {activeTab === 'overview' && bill.summaries && (
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Summary</h3>
-          <p className="text-gray-600">{bill.summaries[0].text}</p>
+      {activeTab === 'overview' && (
+        <div className="space-y-6">
+          {bill.summaries && (
+            <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                Summary
+              </h3>
+              <p className="text-gray-600">{bill.summaries[0].text}</p>
+            </div>
+          )}
+
+          {/* Bill Text Section */}
+          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-lg font-semibold text-gray-900">Full Text</h3>
+              {bill.versions && bill.versions.length > 0 && (
+                <select
+                  value={selectedVersionId || ''}
+                  onChange={(e) => setSelectedVersionId(e.target.value)}
+                  className="px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  {bill.versions.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.label} ({v.date})
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+            {selectedVersionId && currentVersion && (
+              <div className="text-gray-700">
+                <BillText version={currentVersion} />
+              </div>
+            )}
+            {selectedVersionId && !currentVersion && (
+              <div className="text-center py-8 text-gray-500">
+                <p>Loading text...</p>
+              </div>
+            )}
+          </div>
         </div>
       )}
 

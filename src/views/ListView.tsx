@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { useBillStore } from '../store/billStore';
 import { Link } from 'react-router-dom';
 import type { BillListItem } from '../types/bill';
+import { Grid, List, ChevronDown, Search, X } from 'lucide-react';
 
 function BillCard({ bill }: { bill: BillListItem }) {
   return (
@@ -39,12 +40,132 @@ function BillCard({ bill }: { bill: BillListItem }) {
   );
 }
 
+function BillListItem({ bill }: { bill: BillListItem }) {
+  return (
+    <Link
+      to={`/bills/${bill.id}`}
+      className="block bg-white border-b border-gray-200 hover:bg-gray-50 transition-colors px-6 py-4"
+    >
+      <div className="flex items-start justify-between">
+        <div className="flex-1">
+          <div className="flex items-center gap-3 mb-1">
+            <h3 className="text-base font-semibold text-gray-900">
+              {bill.billType} {bill.billNumber}
+            </h3>
+            <span className="text-xs px-2 py-0.5 bg-gray-100 rounded text-gray-600">
+              {bill.chamber}
+            </span>
+            <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-700 rounded">
+              {bill.policyArea}
+            </span>
+          </div>
+          <p className="text-sm text-gray-600 mb-2">{bill.titles.official}</p>
+          <div className="flex flex-wrap gap-1 text-xs text-gray-500">
+            <span>{bill.introducedDate}</span>
+            <span>•</span>
+            <span>{bill.sponsor.name}</span>
+            {bill.cosponsorsCount && (
+              <>
+                <span>•</span>
+                <span>{bill.cosponsorsCount} cosponsors</span>
+              </>
+            )}
+          </div>
+        </div>
+        <div className="ml-4 text-right">
+          <div
+            className={`text-xs px-2 py-1 rounded ${
+              bill.status === 'Reported'
+                ? 'bg-green-50 text-green-700'
+                : bill.status === 'Introduced'
+                ? 'bg-blue-50 text-blue-700'
+                : 'bg-gray-50 text-gray-700'
+            }`}
+          >
+            {bill.status}
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function ListView() {
   const { bills, loading, error, loadBills } = useBillStore();
+  const [viewMode, setViewMode] = useState<'card' | 'list'>('card');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [chamberFilter, setChamberFilter] = useState<string>('all');
+  const [policyAreaFilter, setPolicyAreaFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<'date' | 'number' | 'title'>('date');
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     loadBills();
   }, [loadBills]);
+
+  // Get unique values for filters
+  const policyAreas = useMemo(() => {
+    const areas = new Set(bills.map((b) => b.policyArea).filter(Boolean));
+    return Array.from(areas).sort();
+  }, [bills]);
+
+  // Filter and sort bills
+  const filteredBills = useMemo(() => {
+    let result = bills;
+
+    // Search filter
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      result = result.filter(
+        (bill) =>
+          bill.titles.official.toLowerCase().includes(query) ||
+          bill.titles.short?.toLowerCase().includes(query) ||
+          bill.billNumber.toString().includes(query) ||
+          bill.subjects?.some((s) => s.toLowerCase().includes(query))
+      );
+    }
+
+    // Chamber filter
+    if (chamberFilter !== 'all') {
+      result = result.filter((bill) => bill.chamber === chamberFilter);
+    }
+
+    // Policy area filter
+    if (policyAreaFilter !== 'all') {
+      result = result.filter((bill) => bill.policyArea === policyAreaFilter);
+    }
+
+    // Status filter
+    if (statusFilter !== 'all') {
+      result = result.filter((bill) => bill.status === statusFilter);
+    }
+
+    // Sort
+    result = [...result].sort((a, b) => {
+      switch (sortBy) {
+        case 'date':
+          return b.introducedDate.localeCompare(a.introducedDate);
+        case 'number':
+          return b.billNumber - a.billNumber;
+        case 'title':
+          return (a.titles.short || a.titles.official).localeCompare(
+            b.titles.short || b.titles.official
+          );
+        default:
+          return 0;
+      }
+    });
+
+    return result;
+  }, [
+    bills,
+    searchQuery,
+    chamberFilter,
+    policyAreaFilter,
+    statusFilter,
+    sortBy,
+  ]);
 
   if (loading) {
     return (
@@ -64,14 +185,168 @@ export default function ListView() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold text-gray-900 mb-6">
-        Congressional Bills
-      </h1>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {bills.map((bill) => (
-          <BillCard key={bill.id} bill={bill} />
-        ))}
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-3xl font-bold text-gray-900">
+          Congressional Bills ({filteredBills.length})
+        </h1>
+        <div className="flex items-center gap-2 border border-gray-300 rounded-lg overflow-hidden">
+          <button
+            onClick={() => setViewMode('card')}
+            className={`p-2 transition-colors ${
+              viewMode === 'card'
+                ? 'bg-gray-100 text-gray-900'
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+            aria-label="Card view"
+          >
+            <Grid className="w-5 h-5" />
+          </button>
+          <button
+            onClick={() => setViewMode('list')}
+            className={`p-2 transition-colors ${
+              viewMode === 'list'
+                ? 'bg-gray-100 text-gray-900'
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+            aria-label="List view"
+          >
+            <List className="w-5 h-5" />
+          </button>
+        </div>
       </div>
+
+      {/* Search and Filters */}
+      <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6">
+        <div className="space-y-4">
+          {/* Search */}
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <input
+              type="text"
+              placeholder="Search bills by title, number, or subjects..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            )}
+          </div>
+
+          {/* Filter Toggle */}
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900"
+          >
+            <ChevronDown
+              className={`w-4 h-4 transition-transform ${
+                showFilters ? 'rotate-180' : ''
+              }`}
+            />
+            {showFilters ? 'Hide Filters' : 'Show Filters'}
+          </button>
+
+          {/* Filters */}
+          {showFilters && (
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 pt-4 border-t border-gray-200">
+              {/* Chamber Filter */}
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-2">
+                  Chamber
+                </label>
+                <select
+                  value={chamberFilter}
+                  onChange={(e) => setChamberFilter(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="all">All Chambers</option>
+                  <option value="Senate">Senate</option>
+                  <option value="House">House</option>
+                </select>
+              </div>
+
+              {/* Policy Area Filter */}
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-2">
+                  Policy Area
+                </label>
+                <select
+                  value={policyAreaFilter}
+                  onChange={(e) => setPolicyAreaFilter(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="all">All Areas</option>
+                  {policyAreas.map((area) => (
+                    <option key={area} value={area}>
+                      {area}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Status Filter */}
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-2">
+                  Status
+                </label>
+                <select
+                  value={statusFilter}
+                  onChange={(e) => setStatusFilter(e.target.value)}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="all">All Status</option>
+                  <option value="Introduced">Introduced</option>
+                  <option value="Reported">Reported</option>
+                  <option value="PassedHouse">Passed House</option>
+                  <option value="PassedSenate">Passed Senate</option>
+                </select>
+              </div>
+
+              {/* Sort */}
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-2">
+                  Sort By
+                </label>
+                <select
+                  value={sortBy}
+                  onChange={(e) =>
+                    setSortBy(e.target.value as 'date' | 'number' | 'title')
+                  }
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                  <option value="date">Date (Newest)</option>
+                  <option value="number">Bill Number</option>
+                  <option value="title">Title</option>
+                </select>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Results */}
+      {filteredBills.length === 0 ? (
+        <div className="text-center py-12">
+          <p className="text-gray-500">No bills match your filters.</p>
+        </div>
+      ) : viewMode === 'card' ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredBills.map((bill) => (
+            <BillCard key={bill.id} bill={bill} />
+          ))}
+        </div>
+      ) : (
+        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+          {filteredBills.map((bill) => (
+            <BillListItem key={bill.id} bill={bill} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

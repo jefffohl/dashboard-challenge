@@ -1,0 +1,153 @@
+// Run with: node --input-type=module --eval "$(cat generate-bills-mjs)"
+
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const dataDir = path.join(__dirname, '..', 'public', 'data');
+fs.mkdirSync(path.join(dataDir, 'bills'), { recursive: true });
+
+// Generate 80 bills with synthetic but realistic data
+const bills: any[] = [];
+
+for (let i = 0; i < 80; i++) {
+  const congress = Math.random() > 0.5 ? 118 : 119;
+  const isSenate = Math.random() > 0.5;
+  const chamber = isSenate ? 'Senate' : 'House';
+  const billType = isSenate ? 'S' : 'HR';
+  const billNumber = 1000 + i * 13;
+  const id = `${billType.toLowerCase()}.${billNumber}-${congress}`;
+
+  const policyAreas = [
+    'Technology',
+    'Healthcare',
+    'Education',
+    'Environment',
+    'Finance',
+    'Energy',
+  ];
+  const policyArea =
+    policyAreas[Math.floor(Math.random() * policyAreas.length)];
+
+  const titlePrefixes = {
+    Technology: [
+      'Data Privacy',
+      'Cybersecurity',
+      'Artificial Intelligence',
+      'Digital Rights',
+    ],
+    Healthcare: [
+      'Healthcare Access',
+      'Prescription Drugs',
+      'Mental Health',
+      'Rural Healthcare',
+    ],
+    Education: [
+      'Student Loans',
+      'Higher Education',
+      'Teacher Support',
+      'K-12 Funding',
+    ],
+    Environment: [
+      'Climate Action',
+      'Environmental Justice',
+      'Clean Energy',
+      'Conservation',
+    ],
+    Finance: [
+      'Financial Regulation',
+      'Consumer Protection',
+      'Banking Reform',
+      'Housing Finance',
+    ],
+    Energy: [
+      'Energy Infrastructure',
+      'Renewable Energy',
+      'Grid Modernization',
+      'Nuclear Safety',
+    ],
+  };
+
+  const prefix =
+    titlePrefixes[policyArea][
+      Math.floor(Math.random() * titlePrefixes[policyArea].length)
+    ];
+  const title = `To provide ${prefix.toLowerCase()}, and for other purposes.`;
+  const shortTitle = `${prefix} Act of ${congress}`;
+
+  const year = 2023 + (congress - 118);
+  const dateStr = `${year}-${String(
+    Math.floor(Math.random() * 12) + 1
+  ).padStart(2, '0')}-${String(Math.floor(Math.random() * 28) + 1).padStart(
+    2,
+    '0'
+  )}`;
+
+  const states = ['CA', 'NY', 'TX', 'FL', 'IL', 'PA', 'OH', 'GA', 'NC', 'MI'];
+  const names = [
+    'Smith',
+    'Johnson',
+    'Williams',
+    'Brown',
+    'Jones',
+    'Garcia',
+    'Miller',
+    'Davis',
+  ];
+  const firstName = ['John', 'Jane', 'Robert', 'Mary', 'Michael', 'Patricia'];
+
+  const billListItem = {
+    id,
+    congress,
+    billType,
+    billNumber,
+    chamber,
+    titles: { official: title, short: shortTitle },
+    policyArea,
+    subjects: [policyArea, policyArea + ' Reform', 'Federal Legislation'],
+    sponsor: {
+      name: `${isSenate ? 'Sen.' : 'Rep.'} ${
+        names[Math.floor(Math.random() * names.length)]
+      }, ${firstName[Math.floor(Math.random() * firstName.length)]}`,
+      party: Math.random() > 0.5 ? 'D' : 'R',
+      state: states[Math.floor(Math.random() * states.length)],
+    },
+    cosponsorsCount: Math.floor(Math.random() * 25),
+    committees: [
+      { name: `Committee on ${policyArea}`, code: isSenate ? 'S' : 'H' },
+    ],
+    introducedDate: dateStr,
+    latestAction: { date: dateStr, chamber, text: 'Introduced in ' + chamber },
+    status: Math.random() > 0.3 ? 'Introduced' : 'Reported',
+    links: {
+      congressGov: `https://www.congress.gov/bill/${congress}th-congress/${chamber.toLowerCase()}-bill/${billNumber}`,
+    },
+  };
+
+  const bill = {
+    ...billListItem,
+    summaries: [
+      {
+        date: dateStr,
+        text: `This bill provides for ${prefix.toLowerCase()} and related matters.`,
+      },
+    ],
+    actions: [billListItem.latestAction],
+    versions: [
+      { id: `${id}-Introduced`, label: 'Introduced', date: dateStr, chamber },
+    ],
+  };
+
+  bills.push(billListItem);
+  fs.writeFileSync(
+    path.join(dataDir, 'bills', id, 'bill.json'),
+    JSON.stringify(bill, null, 2)
+  );
+}
+
+fs.writeFileSync(
+  path.join(dataDir, 'index.json'),
+  JSON.stringify(bills, null, 2)
+);
+console.log(`Generated ${bills.length} bills`);
