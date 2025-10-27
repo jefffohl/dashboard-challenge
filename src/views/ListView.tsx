@@ -46,7 +46,7 @@ function BillListItem({ bill }: { bill: BillListItem }) {
   return (
     <Link
       to={`/bills/${bill.id}`}
-      className="block bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors px-6 py-4"
+      className="block bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 last:border-b-0 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors px-6 py-4"
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
@@ -191,7 +191,7 @@ export default function ListView() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-          Congressional Bills ({filteredBills.length})
+          Congressional Bills
         </h1>
         <div className="flex items-center gap-2 border border-gray-300 dark:border-gray-700 rounded-lg overflow-hidden">
           <button
@@ -243,17 +243,22 @@ export default function ListView() {
           </div>
 
           {/* Filter Toggle */}
-          <button
-            onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
-          >
-            <ChevronDown
-              className={`w-4 h-4 transition-transform ${
-                showFilters ? 'rotate-180' : ''
-              }`}
-            />
-            {showFilters ? 'Hide Filters' : 'Show Filters'}
-          </button>
+          <div className="flex items-center justify-between">
+            <button
+              onClick={() => setShowFilters(!showFilters)}
+              className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
+            >
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${
+                  showFilters ? 'rotate-180' : ''
+                }`}
+              />
+              {showFilters ? 'Hide Filters' : 'Show Filters'}
+            </button>
+            <span className="text-sm text-gray-700 dark:text-gray-300">
+              Congressional Bills ({filteredBills.length})
+            </span>
+          </div>
 
           {/* Filters */}
           {showFilters && (
@@ -345,7 +350,7 @@ export default function ListView() {
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
           {filteredBills.map((bill) => (
             <BillListItem key={bill.id} bill={bill} />
           ))}
