@@ -18,14 +18,6 @@ export default function Layout() {
               />
             </Link>
             <div className="flex items-center gap-4">
-              <nav>
-                <Link
-                  to="/bills"
-                  className="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white font-medium"
-                >
-                  Browse Bills
-                </Link>
-              </nav>
               <button
                 onClick={() => setIsDark(!isDark)}
                 className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
