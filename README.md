@@ -1,4 +1,4 @@
-# Bill Comparison Dashboard
+# Billy AI
 
 A React-based web application for comparing congressional bill versions with AI-powered annotations to help legislative staffers understand changes between bill revisions.
 
