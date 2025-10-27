@@ -15,16 +15,20 @@ function VersionSection({
   return (
     <Link
       to={`/bills/${billId}/compare?left=${versionId}&right=${versionId}`}
-      className="block p-4 bg-white rounded-lg border border-gray-200 hover:border-blue-300 transition-colors"
+      className="block p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors"
     >
       <div className="flex items-center justify-between">
         <div>
-          <h4 className="font-medium text-gray-900">
+          <h4 className="font-medium text-gray-900 dark:text-white">
             {versionId.split('-').pop()}
           </h4>
-          <p className="text-sm text-gray-500">{versionId}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            {versionId}
+          </p>
         </div>
-        <div className="text-blue-600 text-sm font-medium">View →</div>
+        <div className="text-blue-600 dark:text-blue-400 text-sm font-medium">
+          View →
+        </div>
       </div>
     </Link>
   );
@@ -34,18 +38,23 @@ function ActionList({ actions }: { actions: Action[] }) {
   return (
     <div className="space-y-4">
       {actions.map((action, idx) => (
-        <div key={idx} className="border-l-2 border-gray-200 pl-4">
+        <div
+          key={idx}
+          className="border-l-2 border-gray-200 dark:border-gray-700 pl-4"
+        >
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-sm font-medium text-gray-900">
+            <span className="text-sm font-medium text-gray-900 dark:text-white">
               {action.date}
             </span>
             {action.chamber && (
-              <span className="text-xs px-2 py-0.5 bg-gray-100 rounded text-gray-600">
+              <span className="text-xs px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-600 dark:text-gray-300">
                 {action.chamber}
               </span>
             )}
           </div>
-          <p className="text-sm text-gray-600">{action.text}</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            {action.text}
+          </p>
         </div>
       ))}
     </div>

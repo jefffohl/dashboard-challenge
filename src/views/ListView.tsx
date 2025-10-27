@@ -8,21 +8,21 @@ function BillCard({ bill }: { bill: BillListItem }) {
   return (
     <Link
       to={`/bills/${bill.id}`}
-      className="block bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200 p-6"
+      className="block bg-white dark:bg-gray-800 rounded-lg shadow-sm hover:shadow-md transition-shadow border border-gray-200 dark:border-gray-700 p-6"
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <h3 className="text-lg font-semibold text-gray-900 mb-2">
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
             {bill.billType} {bill.billNumber}
           </h3>
-          <p className="text-sm text-gray-600 mb-3 line-clamp-2">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-3 line-clamp-2">
             {bill.titles.official}
           </p>
           <div className="flex flex-wrap gap-2 text-xs">
             {bill.subjects?.slice(0, 3).map((subject) => (
               <span
                 key={subject}
-                className="px-2 py-1 bg-blue-50 text-blue-700 rounded"
+                className="px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded"
               >
                 {subject}
               </span>
@@ -30,8 +30,10 @@ function BillCard({ bill }: { bill: BillListItem }) {
           </div>
         </div>
         <div className="ml-4 text-right">
-          <div className="text-sm text-gray-500">{bill.chamber}</div>
-          <div className="text-xs text-gray-400 mt-1">
+          <div className="text-sm text-gray-500 dark:text-gray-400">
+            {bill.chamber}
+          </div>
+          <div className="text-xs text-gray-400 dark:text-gray-500 mt-1">
             {bill.introducedDate}
           </div>
         </div>
@@ -44,23 +46,25 @@ function BillListItem({ bill }: { bill: BillListItem }) {
   return (
     <Link
       to={`/bills/${bill.id}`}
-      className="block bg-white border-b border-gray-200 hover:bg-gray-50 transition-colors px-6 py-4"
+      className="block bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors px-6 py-4"
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-1">
-            <h3 className="text-base font-semibold text-gray-900">
+            <h3 className="text-base font-semibold text-gray-900 dark:text-white">
               {bill.billType} {bill.billNumber}
             </h3>
-            <span className="text-xs px-2 py-0.5 bg-gray-100 rounded text-gray-600">
+            <span className="text-xs px-2 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-600 dark:text-gray-300">
               {bill.chamber}
             </span>
-            <span className="text-xs px-2 py-0.5 bg-blue-50 text-blue-700 rounded">
+            <span className="text-xs px-2 py-0.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded">
               {bill.policyArea}
             </span>
           </div>
-          <p className="text-sm text-gray-600 mb-2">{bill.titles.official}</p>
-          <div className="flex flex-wrap gap-1 text-xs text-gray-500">
+          <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+            {bill.titles.official}
+          </p>
+          <div className="flex flex-wrap gap-1 text-xs text-gray-500 dark:text-gray-400">
             <span>{bill.introducedDate}</span>
             <span>•</span>
             <span>{bill.sponsor.name}</span>
@@ -76,10 +80,10 @@ function BillListItem({ bill }: { bill: BillListItem }) {
           <div
             className={`text-xs px-2 py-1 rounded ${
               bill.status === 'Reported'
-                ? 'bg-green-50 text-green-700'
+                ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300'
                 : bill.status === 'Introduced'
-                ? 'bg-blue-50 text-blue-700'
-                : 'bg-gray-50 text-gray-700'
+                ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
+                : 'bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-300'
             }`}
           >
             {bill.status}
@@ -186,16 +190,16 @@ export default function ListView() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
           Congressional Bills ({filteredBills.length})
         </h1>
-        <div className="flex items-center gap-2 border border-gray-300 rounded-lg overflow-hidden">
+        <div className="flex items-center gap-2 border border-gray-300 dark:border-gray-700 rounded-lg overflow-hidden">
           <button
             onClick={() => setViewMode('card')}
             className={`p-2 transition-colors ${
               viewMode === 'card'
-                ? 'bg-gray-100 text-gray-900'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
             aria-label="Card view"
           >
@@ -205,8 +209,8 @@ export default function ListView() {
             onClick={() => setViewMode('list')}
             className={`p-2 transition-colors ${
               viewMode === 'list'
-                ? 'bg-gray-100 text-gray-900'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
             aria-label="List view"
           >
@@ -216,7 +220,7 @@ export default function ListView() {
       </div>
 
       {/* Search and Filters */}
-      <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-4 mb-6">
         <div className="space-y-4">
           {/* Search */}
           <div className="relative">
@@ -226,7 +230,7 @@ export default function ListView() {
               placeholder="Search bills by title, number, or subjects..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-10 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full pl-10 pr-10 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
             />
             {searchQuery && (
               <button
@@ -241,7 +245,7 @@ export default function ListView() {
           {/* Filter Toggle */}
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="flex items-center gap-2 text-sm text-gray-700 hover:text-gray-900"
+            className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white"
           >
             <ChevronDown
               className={`w-4 h-4 transition-transform ${
