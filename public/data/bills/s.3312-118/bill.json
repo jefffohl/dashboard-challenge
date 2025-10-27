@@ -1,0 +1,76 @@
+{
+  "id": "s.3312-118",
+  "congress": 118,
+  "billType": "S",
+  "billNumber": 3312,
+  "chamber": "Senate",
+  "titles": {
+    "official": "To provide a framework for artificial intelligence innovation and accountability, and for other purposes.",
+    "short": "Artificial Intelligence Research, Innovation, and Accountability Act of 2023"
+  },
+  "policyArea": "Technology",
+  "subjects": [
+    "Technology",
+    "Artificial Intelligence",
+    "Research and Development"
+  ],
+  "sponsor": {
+    "name": "Sen. Thune, John",
+    "party": "R",
+    "state": "SD"
+  },
+  "cosponsorsCount": 7,
+  "committees": [
+    {
+      "name": "Committee on Commerce, Science, and Transportation",
+      "code": "SSCM"
+    }
+  ],
+  "introducedDate": "2023-11-15",
+  "latestAction": {
+    "date": "2024-12-18",
+    "chamber": "Senate",
+    "text": "Reported by Committee with amendments"
+  },
+  "status": "Reported",
+  "links": {
+    "congressGov": "https://www.congress.gov/bill/118th-congress/senate-bill/3312"
+  },
+  "summaries": [
+    {
+      "date": "2023-11-15",
+      "text": "This bill establishes a framework for artificial intelligence innovation and accountability, providing standards for AI research, development, and deployment."
+    }
+  ],
+  "actions": [
+    {
+      "date": "2023-11-15",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    {
+      "date": "2023-11-15",
+      "chamber": "Senate",
+      "text": "Referred to Committee on Commerce, Science, and Transportation"
+    },
+    {
+      "date": "2024-12-18",
+      "chamber": "Senate",
+      "text": "Reported by Committee with amendments"
+    }
+  ],
+  "versions": [
+    {
+      "id": "s.3312-118-Introduced",
+      "label": "Introduced",
+      "date": "2023-11-15",
+      "chamber": "Senate"
+    },
+    {
+      "id": "s.3312-118-Reported",
+      "label": "Reported",
+      "date": "2024-12-18",
+      "chamber": "Senate"
+    }
+  ]
+}

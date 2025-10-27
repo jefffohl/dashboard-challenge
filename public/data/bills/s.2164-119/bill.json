@@ -1,0 +1,99 @@
+{
+  "id": "s.2164-119",
+  "congress": 119,
+  "billType": "S",
+  "billNumber": 2164,
+  "chamber": "Senate",
+  "titles": {
+    "official": "To direct the Federal Trade Commission to require impact assessments of automated decision systems and augmented critical decision processes, and for other purposes.",
+    "short": "Algorithmic Accountability Act of 2025"
+  },
+  "policyArea": "Technology",
+  "subjects": ["Technology", "Privacy", "Artificial Intelligence", "Federal Trade Commission"],
+  "sponsor": {
+    "name": "Sen. Wyden, Ron",
+    "party": "D",
+    "state": "OR"
+  },
+  "cosponsorsCount": 8,
+  "committees": [
+    {
+      "name": "Committee on Commerce, Science, and Transportation",
+      "code": "SSCM"
+    }
+  ],
+  "introducedDate": "2025-06-25",
+  "latestAction": {
+    "date": "2025-09-15",
+    "chamber": "Senate",
+    "text": "Reported by Committee on Commerce, Science, and Transportation"
+  },
+  "status": "Reported",
+  "links": {
+    "congressGov": "https://www.congress.gov/bill/119th-congress/senate-bill/2164"
+  },
+  "summaries": [
+    {
+      "date": "2025-06-25",
+      "text": "This bill requires the Federal Trade Commission to promulgate regulations requiring covered entities to perform ongoing impact assessments of automated decision systems and augmented critical decision processes. Covered entities must submit summary reports to the Commission on an annual basis and whenever a new system or process is deployed."
+    }
+  ],
+  "actions": [
+    {
+      "date": "2025-06-25",
+      "chamber": "Senate",
+      "text": "Introduced in Senate"
+    },
+    {
+      "date": "2025-06-25",
+      "chamber": "Senate",
+      "text": "Referred to Committee on Commerce, Science, and Transportation"
+    },
+    {
+      "date": "2025-09-15",
+      "chamber": "Senate",
+      "text": "Reported by Committee on Commerce, Science, and Transportation"
+    }
+  ],
+  "relatedBills": [
+    {
+      "id": "hr.5234-119",
+      "relation": "Companion bill"
+    }
+  ],
+  "versions": [
+    {
+      "id": "s.2164-119-Introduced",
+      "label": "Introduced",
+      "date": "2025-06-25",
+      "chamber": "Senate",
+      "files": [
+        {
+          "format": "pdf",
+          "url": "/data/legislation/s.2164/BILLS-119s2164is.pdf"
+        },
+        {
+          "format": "txt",
+          "url": "/data/legislation/s.2164/BILLS-119s2164is.txt"
+        }
+      ]
+    },
+    {
+      "id": "s.2164-119-Reported",
+      "label": "Reported",
+      "date": "2025-09-15",
+      "chamber": "Senate",
+      "files": [
+        {
+          "format": "pdf",
+          "url": "/data/legislation/s.2164/BILLS-119s2164rs.pdf"
+        },
+        {
+          "format": "txt",
+          "url": "/data/legislation/s.2164/BILLS-119s2164rs.txt"
+        }
+      ]
+    }
+  ]
+}
+

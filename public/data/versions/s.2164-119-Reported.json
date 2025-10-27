@@ -1,0 +1,117 @@
+{
+  "id": "s.2164-119-Reported",
+  "billId": "s.2164-119",
+  "label": "Reported",
+  "date": "2025-09-15",
+  "chamber": "Senate",
+  "text": {
+    "sections": [
+      {
+        "id": "section-1",
+        "level": "section",
+        "number": "Sec. 1.",
+        "heading": "Short title",
+        "content": "This Act may be cited as the \"Algorithmic Accountability Act of 2025\".",
+        "children": []
+      },
+      {
+        "id": "section-2",
+        "level": "section",
+        "number": "Sec. 2.",
+        "heading": "Definitions",
+        "content": "In this Act:",
+        "children": [
+          {
+            "id": "section-2-paragraph-1",
+            "level": "paragraph",
+            "number": "(1)",
+            "heading": "Augmented critical decision process",
+            "content": "The term 'augmented critical decision process' means a process, procedure, or other activity that employs an automated decision system to make a critical decision.",
+            "children": []
+          },
+          {
+            "id": "section-2-paragraph-2",
+            "level": "paragraph",
+            "number": "(2)",
+            "heading": "Automated decision system",
+            "content": "The term 'automated decision system' means any system, software, or process (including one derived from machine learning, statistics, or other data processing or artificial intelligence techniques and excluding passive computing infrastructure) that uses computation, the result of which serves as a basis for a decision or judgment.",
+            "children": []
+          },
+          {
+            "id": "section-2-paragraph-3",
+            "level": "paragraph",
+            "number": "(3)",
+            "heading": "Commission",
+            "content": "The term 'Commission' means the Federal Trade Commission.",
+            "children": []
+          },
+          {
+            "id": "section-2-paragraph-4",
+            "level": "paragraph",
+            "number": "(4)",
+            "heading": "Covered entity",
+            "content": "The term 'covered entity' means any person, partnership, or corporation over which the Commission has jurisdiction under section 5(a)(2) of the Federal Trade Commission Act (15 U.S.C. 45(a)(2)) that had greater than $75,000,000 in average annual gross receipts for the 3-taxable-year period preceding the most recent fiscal year.",
+            "children": []
+          },
+          {
+            "id": "section-2-paragraph-5",
+            "level": "paragraph",
+            "number": "(5)",
+            "heading": "Small business exception",
+            "content": "The term 'covered entity' shall not include any person, partnership, or corporation with fewer than 100 employees.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "section-3",
+        "level": "section",
+        "number": "Sec. 3.",
+        "heading": "Impact assessment requirements",
+        "content": "Not later than 18 months after the date of enactment of this Act, the Commission shall promulgate regulations that require each covered entity to:",
+        "children": [
+          {
+            "id": "section-3-paragraph-1",
+            "level": "paragraph",
+            "number": "(a)(1)",
+            "heading": "Initial assessment",
+            "content": "Perform an initial impact assessment of any automated decision system or augmented critical decision process prior to deployment by the covered entity.",
+            "children": []
+          },
+          {
+            "id": "section-3-paragraph-2",
+            "level": "paragraph",
+            "number": "(a)(2)",
+            "heading": "Ongoing assessment",
+            "content": "Maintain documentation of any impact assessment performed under this section, including the information described in section 4 for 5 years longer than the duration of time for which the automated decision system or augmented critical decision process is deployed.",
+            "children": []
+          },
+          {
+            "id": "section-3-paragraph-3",
+            "level": "paragraph",
+            "number": "(b)",
+            "heading": "Summary reports",
+            "content": "Submit to the Commission, on an annual basis, a summary report for ongoing impact assessment of any deployed automated decision system or augmented critical decision process.",
+            "children": []
+          },
+          {
+            "id": "section-3-paragraph-4",
+            "level": "paragraph",
+            "number": "(c)",
+            "heading": "Compliance deadline",
+            "content": "Covered entities shall comply with the requirements of this section not later than 6 months after the effective date of the regulations promulgated under this section.",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "section-4",
+        "level": "section",
+        "number": "Sec. 4.",
+        "heading": "Authorization of appropriations",
+        "content": "There are authorized to be appropriated to the Commission $35,000,000 for each of fiscal years 2026 through 2030 to carry out this Act.",
+        "children": []
+      }
+    ]
+  }
+}

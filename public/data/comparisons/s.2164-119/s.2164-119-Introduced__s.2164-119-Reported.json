@@ -1,0 +1,311 @@
+{
+  "id": "s.2164-119__Introduced_vs_Reported",
+  "billId": "s.2164-119",
+  "leftVersionId": "s.2164-119-Introduced",
+  "rightVersionId": "s.2164-119-Reported",
+  "alignment": [
+    {
+      "leftSectionId": "section-1",
+      "rightSectionId": "section-1",
+      "status": "aligned",
+      "similarity": 1.0
+    },
+    {
+      "leftSectionId": "section-2",
+      "rightSectionId": "section-2",
+      "status": "aligned",
+      "similarity": 0.85
+    },
+    {
+      "leftSectionId": null,
+      "rightSectionId": "section-2-paragraph-5",
+      "status": "right_only",
+      "similarity": 0.0
+    },
+    {
+      "leftSectionId": "section-3",
+      "rightSectionId": "section-3",
+      "status": "aligned",
+      "similarity": 0.78
+    },
+    {
+      "leftSectionId": null,
+      "rightSectionId": "section-3-paragraph-4",
+      "status": "right_only",
+      "similarity": 0.0
+    },
+    {
+      "leftSectionId": "section-4",
+      "rightSectionId": "section-4",
+      "status": "aligned",
+      "similarity": 0.65
+    }
+  ],
+  "changes": [
+    {
+      "id": "chg-1",
+      "type": "modify",
+      "tags": ["Funding", "Jurisdiction"],
+      "location": {
+        "left": {
+          "versionId": "s.2164-119-Introduced",
+          "sectionId": "section-2-paragraph-4",
+          "path": ["Sec. 2", "(4)"],
+          "span": {
+            "startOffset": 120,
+            "endOffset": 180,
+            "quote": "that had greater than $50,000,000 in average annual gross receipts"
+          }
+        },
+        "right": {
+          "versionId": "s.2164-119-Reported",
+          "sectionId": "section-2-paragraph-4",
+          "path": ["Sec. 2", "(4)"],
+          "span": {
+            "startOffset": 120,
+            "endOffset": 180,
+            "quote": "that had greater than $75,000,000 in average annual gross receipts"
+          }
+        }
+      },
+      "oldText": "that had greater than $50,000,000 in average annual gross receipts",
+      "newText": "that had greater than $75,000,000 in average annual gross receipts",
+      "aiNote": {
+        "summary": "Section 2(4) covered entity threshold increased from $50M to $75M average annual gross receipts, narrowing the scope of entities subject to FTC jurisdiction.",
+        "detail": "This change reduces the number of entities required to comply with the Act by increasing the minimum annual gross receipts threshold by 50%. Entities between $50M and $75M will no longer be covered, effectively creating a larger exemption for mid-size businesses.",
+        "citations": [
+          {
+            "versionId": "s.2164-119-Introduced",
+            "sectionId": "section-2-paragraph-4",
+            "span": {
+              "startOffset": 120,
+              "endOffset": 180,
+              "quote": "that had greater than $50,000,000"
+            }
+          },
+          {
+            "versionId": "s.2164-119-Reported",
+            "sectionId": "section-2-paragraph-4",
+            "span": {
+              "startOffset": 120,
+              "endOffset": 180,
+              "quote": "that had greater than $75,000,000"
+            }
+          }
+        ],
+        "confidence": 0.98,
+        "grounding": "bill_text_only",
+        "sources": [
+          {
+            "type": "bill",
+            "label": "Introduced Version, Section 2(4)"
+          },
+          {
+            "type": "bill",
+            "label": "Reported Version, Section 2(4)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chg-2",
+      "type": "add",
+      "tags": ["Definition", "Jurisdiction"],
+      "location": {
+        "right": {
+          "versionId": "s.2164-119-Reported",
+          "sectionId": "section-2-paragraph-5",
+          "path": ["Sec. 2", "(5)"]
+        }
+      },
+      "newText": "The term 'covered entity' shall not include any person, partnership, or corporation with fewer than 100 employees.",
+      "aiNote": {
+        "summary": "Section 2(5) adds a small business exception, excluding entities with fewer than 100 employees from covered entity definition.",
+        "detail": "This new provision creates a categorical exemption for small businesses based on employee count. Combined with the increased revenue threshold in section 2(4), this significantly narrows the scope of entities subject to the Act's requirements.",
+        "citations": [
+          {
+            "versionId": "s.2164-119-Reported",
+            "sectionId": "section-2-paragraph-5",
+            "span": {
+              "startOffset": 0,
+              "endOffset": 150,
+              "quote": "The term 'covered entity' shall not include any person, partnership, or corporation with fewer than 100 employees."
+            }
+          }
+        ],
+        "confidence": 1.0,
+        "grounding": "bill_text_only",
+        "sources": [
+          {
+            "type": "bill",
+            "label": "Reported Version, Section 2(5)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chg-3",
+      "type": "modify",
+      "tags": ["EffectiveDate"],
+      "location": {
+        "left": {
+          "versionId": "s.2164-119-Introduced",
+          "sectionId": "section-3"
+        },
+        "right": {
+          "versionId": "s.2164-119-Reported",
+          "sectionId": "section-3"
+        }
+      },
+      "oldText": "Not later than 2 years after the date of enactment of this Act",
+      "newText": "Not later than 18 months after the date of enactment of this Act",
+      "aiNote": {
+        "summary": "Section 3 deadline for promulgating regulations shortened from 2 years to 18 months after enactment, accelerating the Commission's rulemaking timeline by 6 months.",
+        "detail": "This change accelerates the FTC's regulatory obligations under the Act, requiring earlier rulemaking and potentially faster implementation of compliance requirements for covered entities.",
+        "citations": [
+          {
+            "versionId": "s.2164-119-Introduced",
+            "sectionId": "section-3"
+          },
+          {
+            "versionId": "s.2164-119-Reported",
+            "sectionId": "section-3"
+          }
+        ],
+        "confidence": 0.95,
+        "grounding": "bill_text_only"
+      }
+    },
+    {
+      "id": "chg-4",
+      "type": "modify",
+      "tags": ["Authority"],
+      "location": {
+        "left": {
+          "versionId": "s.2164-119-Introduced",
+          "sectionId": "section-3-paragraph-2"
+        },
+        "right": {
+          "versionId": "s.2164-119-Reported",
+          "sectionId": "section-3-paragraph-2"
+        }
+      },
+      "oldText": "for 3 years longer than the duration",
+      "newText": "for 5 years longer than the duration",
+      "aiNote": {
+        "summary": "Section 3(a)(2) record retention period extended from 3 years to 5 years beyond system deployment duration, increasing documentation requirements.",
+        "detail": "This modification extends the documentation retention period by 2 years, providing the FTC with access to historical impact assessment data for longer periods and potentially improving enforcement capabilities.",
+        "citations": [
+          {
+            "versionId": "s.2164-119-Introduced",
+            "sectionId": "section-3-paragraph-2"
+          },
+          {
+            "versionId": "s.2164-119-Reported",
+            "sectionId": "section-3-paragraph-2"
+          }
+        ],
+        "confidence": 0.97,
+        "grounding": "bill_text_only"
+      }
+    },
+    {
+      "id": "chg-5",
+      "type": "add",
+      "tags": ["EffectiveDate", "Compliance"],
+      "location": {
+        "right": {
+          "versionId": "s.2164-119-Reported",
+          "sectionId": "section-3-paragraph-4",
+          "path": ["Sec. 3", "(c)"]
+        }
+      },
+      "newText": "Covered entities shall comply with the requirements of this section not later than 6 months after the effective date of the regulations promulgated under this section.",
+      "aiNote": {
+        "summary": "Section 3(c) added new compliance deadline requiring entities to comply within 6 months of regulations taking effect, providing explicit implementation timeline.",
+        "detail": "This new subsection creates a specific compliance window of 6 months from the effective date of regulations, giving covered entities a clear timeline for implementation after the Commission promulgates rules under section 3.",
+        "citations": [
+          {
+            "versionId": "s.2164-119-Reported",
+            "sectionId": "section-3-paragraph-4"
+          }
+        ],
+        "confidence": 1.0,
+        "grounding": "bill_text_only",
+        "sources": [
+          {
+            "type": "bill",
+            "label": "Reported Version, Section 3(c)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chg-6",
+      "type": "modify",
+      "tags": ["Funding"],
+      "location": {
+        "left": {
+          "versionId": "s.2164-119-Introduced",
+          "sectionId": "section-4"
+        },
+        "right": {
+          "versionId": "s.2164-119-Reported",
+          "sectionId": "section-4"
+        }
+      },
+      "oldText": "$25,000,000 for each of fiscal years 2026 through 2028",
+      "newText": "$35,000,000 for each of fiscal years 2026 through 2030",
+      "aiNote": {
+        "summary": "Section 4 funding increased from $25M to $35M annually (40% increase) and extended from 3 years (2026-2028) to 5 years (2026-2030), substantially expanding authorized appropriations.",
+        "detail": "Total authorized funding increases from $75M over 3 years to $175M over 5 years, representing a 133% increase in total appropriations. This reflects expanded scope of Commission responsibilities under the amended Act and longer implementation period.",
+        "citations": [
+          {
+            "versionId": "s.2164-119-Introduced",
+            "sectionId": "section-4"
+          },
+          {
+            "versionId": "s.2164-119-Reported",
+            "sectionId": "section-4"
+          }
+        ],
+        "confidence": 0.99,
+        "grounding": "bill_text_only"
+      }
+    }
+  ],
+  "summary": {
+    "counts": {
+      "totalChanges": 6,
+      "add": 2,
+      "remove": 0,
+      "modify": 4
+    },
+    "byTag": [
+      {
+        "tag": "Funding",
+        "count": 2
+      },
+      {
+        "tag": "Jurisdiction",
+        "count": 2
+      },
+      {
+        "tag": "EffectiveDate",
+        "count": 2
+      },
+      {
+        "tag": "Definition",
+        "count": 1
+      },
+      {
+        "tag": "Authority",
+        "count": 1
+      },
+      {
+        "tag": "Compliance",
+        "count": 1
+      }
+    ]
+  }
+}
