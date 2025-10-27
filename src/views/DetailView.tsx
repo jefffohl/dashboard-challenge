@@ -6,31 +6,26 @@ import type { BillVersion } from '../types/bill';
 import type { Action } from '../types/core';
 
 function VersionSection({
-  versionId,
-  billId,
+  versionLabel,
+  versionDate,
 }: {
   versionId: string;
-  billId: string;
+  versionLabel: string;
+  versionDate: string;
 }) {
   return (
-    <Link
-      to={`/bills/${billId}/compare?left=${versionId}&right=${versionId}`}
-      className="block p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 transition-colors"
-    >
+    <div className="block p-4 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
       <div className="flex items-center justify-between">
         <div>
           <h4 className="font-medium text-gray-900 dark:text-white">
-            {versionId.split('-').pop()}
+            {versionLabel}
           </h4>
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            {versionId}
+            {versionDate}
           </p>
         </div>
-        <div className="text-blue-600 dark:text-blue-400 text-sm font-medium">
-          View →
-        </div>
       </div>
-    </Link>
+    </div>
   );
 }
 
@@ -302,17 +297,74 @@ export default function DetailView() {
       )}
 
       {activeTab === 'versions' && bill.versions && (
-        <div className="space-y-3">
+        <div className="space-y-6">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
             Versions
           </h3>
-          {bill.versions.map((version) => (
-            <VersionSection
-              key={version.id}
-              versionId={version.id}
-              billId={bill.id}
-            />
-          ))}
+
+          {/* Compare Versions Section */}
+          {bill.versions.length >= 2 && (
+            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-800 p-6 mb-6">
+              <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-4">
+                Compare Versions
+              </h4>
+              <div className="flex gap-4 items-center">
+                <select
+                  id="left-version"
+                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  defaultValue={bill.versions[0]?.id}
+                >
+                  {bill.versions.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.label} ({v.date})
+                    </option>
+                  ))}
+                </select>
+                <span className="text-gray-600 dark:text-gray-400 font-medium">
+                  vs
+                </span>
+                <select
+                  id="right-version"
+                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  defaultValue={bill.versions[1]?.id}
+                >
+                  {bill.versions.map((v) => (
+                    <option key={v.id} value={v.id}>
+                      {v.label} ({v.date})
+                    </option>
+                  ))}
+                </select>
+                <button
+                  onClick={() => {
+                    const left = document.getElementById(
+                      'left-version'
+                    ) as HTMLSelectElement;
+                    const right = document.getElementById(
+                      'right-version'
+                    ) as HTMLSelectElement;
+                    if (left && right) {
+                      window.location.href = `/bills/${bill.id}/compare?left=${left.value}&right=${right.value}`;
+                    }
+                  }}
+                  className="px-6 py-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white rounded-lg font-medium transition-colors"
+                >
+                  Compare
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Version List */}
+          <div className="space-y-3">
+            {bill.versions.map((version) => (
+              <VersionSection
+                key={version.id}
+                versionId={version.id}
+                versionLabel={version.label}
+                versionDate={version.date}
+              />
+            ))}
+          </div>
         </div>
       )}
     </div>
